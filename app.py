@@ -16,9 +16,10 @@ from src.capture.roi_extractor import FacialROIExtractor
 from src.capture.webcam import WebcamStream
 from src.capture.display_enhancer import DisplayEnhancer, render_display
 from src.config import RPPGConfig
-from src.dsp.resampler import resample_rgb_series
+from src.dsp.resampler import resample_rgb_series, resample_scalar_series
 from src.dsp.pipeline import WindowAnalyzer, empty_telemetry
 from src.utils.audit_logger import AuditLogger, utc_now, DISCLAIMER
+from src.utils.pdf_report import generate_clinical_pdf
 from benchmarks.clinical_metrics import clinical_metrics
 
 DASHBOARD_HTML_PATH = Path(__file__).resolve().parent / "src/ui/dashboard.html"
@@ -64,15 +65,32 @@ def processing_worker(stop_event: threading.Event) -> None:
     stream = WebcamStream(config.camera_index, config.frame_width, config.frame_height,
                           config.requested_fps, config.mirror_frame)
     extractor = None
+    neural_engine = None
+    try:
+        from src.neural.me_rppg import MERPPGEngine
+        neural_engine = MERPPGEngine()
+    except Exception as exc:
+        print(f"[WARN] ME-rPPG unavailable, running classical-only: {exc}")
+
     STATE.started = time.perf_counter()
     analyzer = WindowAnalyzer(config)
     enhancer = DisplayEnhancer()
     samples = deque()
+    neural_samples = deque()
     last_id, last_update, last_ts = 0, 0.0, None
+    last_neural_ts, last_neural_ms = None, None
     prior_mode = STATE.mode
     count = 0
     buffer_resets = 0
     reset_reason = "Starting acquisition"
+
+    def _reset_neural():
+        nonlocal last_neural_ts
+        neural_samples.clear()
+        last_neural_ts = None
+        if neural_engine is not None:
+            neural_engine.reset()
+
     try:
         stream.start()
         with STATE.lock:
@@ -85,20 +103,22 @@ def processing_worker(stop_event: threading.Event) -> None:
                     with STATE.lock:
                         STATE.telemetry = empty_telemetry(STATE.mode, "Camera stalled; estimates unavailable")
                     samples.clear()
+                    _reset_neural()
                     analyzer.engine.reset_baseline()
                 stop_event.wait(0.005)
                 continue
             with STATE.lock:
-                STATE.audit.frame_skips += max(0, frame_id-last_id-1)
+                STATE.audit.frame_skips += max(0, frame_id - last_id - 1)
                 STATE.audit.capture_failures = stream.read_failures
                 mode = STATE.mode
                 studio_filter = STATE.studio_filter
                 reset = STATE.reset_requested or mode != prior_mode
                 STATE.reset_requested = False
-            if reset or (last_ts is not None and ts-last_ts > config.max_gap_seconds):
+            if reset or (last_ts is not None and ts - last_ts > config.max_gap_seconds):
                 buffer_resets += 1
                 reset_reason = "Acquisition reset" if reset else "Frame gap exceeded protocol limit"
                 samples.clear()
+                _reset_neural()
                 analyzer.engine.reset_baseline()
             prior_mode, last_id, last_ts = mode, frame_id, ts
             count += 1
@@ -111,44 +131,90 @@ def processing_worker(stop_event: threading.Event) -> None:
                 with STATE.lock:
                     STATE.latest_jpeg = jpeg.tobytes()
                     STATE.display_ms = enhancer.last_ms
-            locked = result.face_detected and result.mean_rgb is not None
-            # Brief tracker misses may be bridged only within the configured gap
-            # budget, measured from the last valid optical sample, not last frame.
-            if samples and ts-samples[-1][0] > config.max_gap_seconds:
+
+            classical_locked = result.face_detected and result.mean_rgb is not None
+            face_crop = getattr(result, "face_crop_36", None)
+            neural_locked = result.face_detected and face_crop is not None and neural_engine is not None
+            locked = classical_locked or (mode == "DUAL" and neural_locked)
+
+            # Enforce gap budget independently for classical and neural buffers
+            if samples and ts - samples[-1][0] > config.max_gap_seconds:
                 samples.clear()
                 analyzer.engine.reset_baseline()
                 buffer_resets += 1
                 reset_reason = "Valid skin tracking interrupted beyond gap limit"
-            if locked:
+            if neural_samples and ts - neural_samples[-1][0] > config.max_gap_seconds:
+                _reset_neural()
+
+            if classical_locked:
                 samples.append((ts, result.roi_rgb_breakdown, result.motion_delta))
-                while samples and ts-samples[0][0] > config.window_seconds:
+                while samples and ts - samples[0][0] > config.window_seconds:
                     samples.popleft()
-            else:
+
+            if neural_locked:
+                dt = (ts - last_neural_ts) if last_neural_ts is not None else (1.0 / config.target_fs)
+                step_res = neural_engine.step(face_crop, dt=dt)
+                last_neural_ts = ts
+                last_neural_ms = step_res.inference_ms
+                neural_samples.append((ts, step_res.bvp_sample))
+                while neural_samples and ts - neural_samples[0][0] > config.window_seconds:
+                    neural_samples.popleft()
+
+            if not locked:
                 with STATE.lock:
                     STATE.telemetry = empty_telemetry(mode, "Face or valid skin ROI lost")
-            if ts-last_update < config.update_interval_sec:
+
+            if ts - last_update < config.update_interval_sec:
                 continue
-            elapsed = ts-last_update if last_update else config.update_interval_sec
+            elapsed = ts - last_update if last_update else config.update_interval_sec
             last_update = ts
             data = empty_telemetry(mode)
-            buffer_seconds = samples[-1][0]-samples[0][0] if len(samples)>1 else 0.0
+
+            classical_buf_s = samples[-1][0] - samples[0][0] if len(samples) > 1 else 0.0
+            neural_buf_s = neural_samples[-1][0] - neural_samples[0][0] if len(neural_samples) > 1 else 0.0
+            buffer_seconds = max(classical_buf_s, neural_buf_s) if mode == "DUAL" else classical_buf_s
+
             if not locked:
                 data["guidance"] = "Face or valid skin ROI lost — center your face in even lighting"
             else:
                 data["guidance"] = f"Collecting signal: {buffer_seconds:.1f} / 4.5 seconds for pulse analysis; 30 seconds for variability"
+
             if locked and buffer_seconds >= 4.5:
                 traces = {}
-                for name in config.roi_weights:
-                    # An occluded zone is excluded, never bridged with invented samples.
-                    if all(name in row[1] for row in samples):
-                        _, traces[name] = resample_rgb_series([r[0] for r in samples],
-                                                              [r[1][name] for r in samples], config.target_fs)
-                data = analyzer.analyze(traces, mode, [r[2] for r in samples], elapsed)
-            data.update(buffer_seconds=buffer_seconds, buffer_resets=buffer_resets,
-                        last_reset_reason=reset_reason,
-                        window_start_seconds=samples[0][0]-STATE.started if samples else None,
-                        window_end_seconds=ts-STATE.started,
-                        face_detected=locked, fps=count/max(0.001,time.perf_counter()-STATE.started))
+                if classical_buf_s >= 4.5:
+                    for name in config.roi_weights:
+                        if all(name in row[1] for row in samples):
+                            _, traces[name] = resample_rgb_series(
+                                [r[0] for r in samples],
+                                [r[1][name] for r in samples],
+                                config.target_fs,
+                            )
+                neural_trace = None
+                if neural_buf_s >= 4.5:
+                    _, neural_trace = resample_scalar_series(
+                        [r[0] for r in neural_samples],
+                        [r[1] for r in neural_samples],
+                        config.target_fs,
+                    )
+                if neural_trace is not None:
+                    data = analyzer.analyze(traces, mode, [r[2] for r in samples], elapsed, neural_trace)
+                else:
+                    data = analyzer.analyze(traces, mode, [r[2] for r in samples], elapsed)
+                data["neural_inference_ms"] = last_neural_ms
+
+            window_start = None
+            if samples:
+                window_start = samples[0][0] - STATE.started
+            elif mode == "DUAL" and neural_samples:
+                window_start = neural_samples[0][0] - STATE.started
+
+            data.update(
+                buffer_seconds=buffer_seconds, buffer_resets=buffer_resets,
+                last_reset_reason=reset_reason,
+                window_start_seconds=window_start,
+                window_end_seconds=ts - STATE.started,
+                face_detected=locked, fps=count / max(0.001, time.perf_counter() - STATE.started),
+            )
             STATE.publish(data)
     except Exception as exc:
         with STATE.lock:
@@ -159,7 +225,6 @@ def processing_worker(stop_event: threading.Event) -> None:
         if extractor is not None:
             extractor.close()
         stream.stop()
-
 
 class DashboardHTTPServer(ThreadingHTTPServer):
     """Loopback HTTP server whose long-lived MJPEG workers stop on close."""
@@ -221,6 +286,33 @@ class DashboardHTTPHandler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(payload)
+        elif self.path == "/api/export/pdf":
+            with STATE.lock:
+                report = STATE.audit.report()
+                latest_telemetry = dict(STATE.telemetry)
+                elapsed = time.perf_counter() - STATE.started
+                pairs = [e for e in STATE.audit.events if e.get("action") == "add_reference"]
+                ref_metrics = clinical_metrics(
+                    [e["estimate_bpm"] for e in pairs],
+                    [e["reference_bpm"] for e in pairs],
+                )
+            payload = generate_clinical_pdf(
+                report=report,
+                latest_telemetry=latest_telemetry,
+                session_elapsed_seconds=elapsed,
+                reference_metrics=ref_metrics,
+            )
+            stamp = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+            self.send_response(200)
+            self.send_header("Content-Type", "application/pdf")
+            self.send_header(
+                "Content-Disposition",
+                f'attachment; filename="pulsevision-clinical-audit-report-{stamp}.pdf"',
+            )
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(payload)
         elif self.path == "/video_feed":
             self.send_response(200)
             self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
@@ -253,12 +345,14 @@ class DashboardHTTPHandler(BaseHTTPRequestHandler):
                 if not isinstance(body, dict):
                     raise ValueError("Expected JSON object")
                 action = body.get("action")
-                if action not in ("set_mode", "reset_baseline", "add_reference", "set_filter") or (action == "set_mode" and body.get("mode") not in ("POS", "CHROM", "GREEN")):
+                if action not in ("set_mode", "reset_baseline", "add_reference", "set_filter", "add_bookmark") or (action == "set_mode" and body.get("mode") not in ("POS", "CHROM", "GREEN", "DUAL")):
                     raise ValueError("Invalid control action or algorithm")
                 if action == "set_filter" and not isinstance(body.get("enabled"), bool):
                     raise ValueError("Filter enabled must be a JSON boolean")
                 if action == "add_reference" and (not isinstance(body.get("bpm"), (int,float)) or not 40 <= body["bpm"] <= 200):
                     raise ValueError("Reference must be 40..200 BPM")
+                if action == "add_bookmark" and (not isinstance(body.get("label"), str) or not body["label"].strip() or len(body["label"].strip()) > 60):
+                    raise ValueError("Bookmark label must be a non-empty string up to 60 chars")
             except (ValueError, UnicodeError) as exc:
                 payload = json.dumps({"error": str(exc)}).encode()
                 self.send_response(400)
@@ -270,7 +364,17 @@ class DashboardHTTPHandler(BaseHTTPRequestHandler):
             with STATE.lock:
                 if action == "set_filter":
                     STATE.studio_filter = body["enabled"]
-                    STATE.audit.events.append(dict(utc=utc_now(), action=action, enabled=STATE.studio_filter))
+                    STATE.audit.events.append(dict(utc_timestamp=utc_now(), action=action, enabled=STATE.studio_filter))
+                elif action == "add_bookmark":
+                    label = body["label"].strip()
+                    STATE.audit.events.append(dict(
+                        utc_timestamp=utc_now(),
+                        action=action,
+                        label=label,
+                        sequence=STATE.telemetry.get("sequence"),
+                        bpm=STATE.telemetry.get("bpm"),
+                        mode=STATE.telemetry.get("mode", STATE.mode),
+                    ))
                 elif action == "add_reference":
                     seq = body.get("sequence")
                     if not STATE.telemetry.get("ready") or seq != STATE.telemetry.get("sequence") or any(e.get("sequence") == seq for e in STATE.audit.events if e.get("action") == "add_reference"):
@@ -281,14 +385,14 @@ class DashboardHTTPHandler(BaseHTTPRequestHandler):
                         self.end_headers()
                         self.wfile.write(payload)
                         return
-                    STATE.audit.events.append(dict(utc=utc_now(), action=action, sequence=seq,
+                    STATE.audit.events.append(dict(utc_timestamp=utc_now(), action=action, sequence=seq,
                                                    estimate_bpm=STATE.telemetry["bpm"], reference_bpm=body["bpm"], mode=STATE.telemetry["mode"]))
                 else:
                     if action == "set_mode":
                         STATE.mode = body["mode"]
                     STATE.reset_requested = True
                     STATE.telemetry = empty_telemetry(STATE.mode, "Acquisition reset requested")
-                    STATE.audit.events.append(dict(utc=utc_now(), action=action, mode=STATE.mode))
+                    STATE.audit.events.append(dict(utc_timestamp=utc_now(), action=action, mode=STATE.mode))
             resp = b'{"status":"ok"}'
             self.send_response(200)
             self.send_header("Content-Type", "application/json")

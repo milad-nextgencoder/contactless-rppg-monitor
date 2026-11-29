@@ -15,6 +15,7 @@ from mediapipe.tasks.python import vision
 
 from src.config import RPPGConfig
 from src.capture.display_enhancer import draw_roi_overlay
+from src.neural.me_rppg import crop_face_36x36_from_landmarks
 
 
 @dataclass
@@ -27,6 +28,7 @@ class ROIExtractionResult:
     motion_delta: float                     # Normalized frame-to-frame head movement
     annotated_frame: np.ndarray
     roi_polygons: List[np.ndarray] = field(default_factory=list)
+    face_crop_36x36: Optional[np.ndarray] = None
 
 
 class FacialROIExtractor:
@@ -99,8 +101,22 @@ class FacialROIExtractor:
             & (skin_pixels[:, 2] > min_v) & (skin_pixels[:, 2] < max_v)
         )
         clean_pixels = skin_pixels[valid_mask]
-        count = int(clean_pixels.shape[0])
 
+        if clean_pixels.shape[0] < self.config.min_valid_pixels_per_roi:
+            soft_low = max(1, min_v - 10)
+            soft_high = min(254, max_v + 10)
+            luma = 0.299 * skin_pixels[:, 0] + 0.587 * skin_pixels[:, 1] + 0.114 * skin_pixels[:, 2]
+            soft_mask = (
+                (luma > soft_low)
+                & (luma < soft_high)
+                & (skin_pixels[:, 1] > soft_low)
+                & (skin_pixels[:, 1] < soft_high)
+            )
+            soft_pixels = skin_pixels[soft_mask]
+            if soft_pixels.shape[0] >= self.config.min_valid_pixels_per_roi:
+                clean_pixels = soft_pixels
+
+        count = int(clean_pixels.shape[0])
         if count < self.config.min_valid_pixels_per_roi:
             return None, count
 
@@ -131,6 +147,7 @@ class FacialROIExtractor:
             )
 
         landmarks = detection.face_landmarks[0]
+        face_crop_36x36 = crop_face_36x36_from_landmarks(rgb_frame, landmarks)
 
         # Track nose tip (landmark 1) for normalized frame-to-frame head motion
         nose = landmarks[1]
@@ -184,6 +201,7 @@ class FacialROIExtractor:
                 motion_delta=motion_delta,
                 annotated_frame=annotated,
                 roi_polygons=polygons_to_draw,
+                face_crop_36x36=face_crop_36x36,
             )
 
         # Combine visible ROIs using normalized weights
@@ -208,6 +226,7 @@ class FacialROIExtractor:
             motion_delta=motion_delta,
             annotated_frame=annotated,
             roi_polygons=polygons_to_draw,
+            face_crop_36x36=face_crop_36x36,
         )
 
     def close(self) -> None:

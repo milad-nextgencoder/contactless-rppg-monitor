@@ -60,12 +60,12 @@ def draw_roi_overlay(frame: np.ndarray, polygons: Sequence[np.ndarray]) -> np.nd
         points = np.asarray(polygon, dtype=np.int32).reshape(-1, 2)
         if len(points) < 3:
             continue
-        cv2.polylines(overlay, [points], True, (170, 235, 140), 1, cv2.LINE_AA)
+        cv2.polylines(overlay, [points], True, (185, 165, 105), 1, cv2.LINE_AA)
         x, y, w, h = cv2.boundingRect(points)
-        length = max(3, min(9, w // 5, h // 5))
+        length = max(3, min(8, w // 6, h // 6))
         for cx, cy, sx, sy in ((x,y,1,1),(x+w-1,y,-1,1),(x,y+h-1,1,-1),(x+w-1,y+h-1,-1,-1)):
-            cv2.line(overlay, (cx,cy), (cx+sx*length,cy), (210,245,185), 1, cv2.LINE_AA)
-            cv2.line(overlay, (cx,cy), (cx,cy+sy*length), (210,245,185), 1, cv2.LINE_AA)
+            cv2.line(overlay, (cx,cy), (cx+sx*length,cy), (215, 198, 145), 1, cv2.LINE_AA)
+            cv2.line(overlay, (cx,cy), (cx,cy+sy*length), (215, 198, 145), 1, cv2.LINE_AA)
     return cv2.addWeighted(overlay, 0.65, output, 0.35, 0)
 
 

@@ -5,35 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PulseVision AI — Contactless rPPG Biometric Monitor</title>
   <style>
-    :root {
-      --bg-base: #070b14;
-      --bg-panel: rgba(15, 23, 42, 0.72);
-      --border-glass: rgba(148, 163, 184, 0.14);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --accent-emerald: #10b981;
-      --accent-cyan: #06b6d4;
-      --accent-amber: #f59e0b;
-      --accent-rose: #f43f5e;
-      --accent-violet: #a78bfa;
+        :root {
+      --bg-base: #f8fafc;
+      --bg-panel: #ffffff;
+      --border-glass: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-emerald: #0f766e;
+      --accent-cyan: #0369a1;
+      --accent-amber: #b45309;
+      --accent-rose: #be123c;
+      --accent-violet: #4338ca;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 15% 15%, #0f1c36 0%, var(--bg-base) 55%);
+      background: var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
-      padding: 20px 26px;
+      padding: 10px 16px; max-width: 1440px; margin: 0 auto;
     }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border-glass);
     }
 
@@ -198,7 +198,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     @media (max-width: 760px) {
@@ -320,6 +320,138 @@
     @media(max-width:600px) { body { padding:14px; } .brand span { display:none; } .controls { gap:6px; } .video-tools { flex-wrap:wrap; } }
     @media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none!important; transition:none!important; } }
   </style>
+
+    <style id="light-100zoom-override">
+      body { background: #f8fafc !important; color: #0f172a !important; font-size: 13px; }
+      .card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; padding: 10px 12px !important; }
+      .video-wrapper { max-height: 250px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #e2e8f0; border-radius: 8px; }
+      .video-wrapper img { width: 100%; max-height: 250px; object-fit: contain; display: block; }
+      .sqi-box, .roi-matrix, .validation-bar { margin-top: 8px !important; }
+      button, select, input { background: #ffffff !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+      .btn-primary { background: #0f766e !important; color: #ffffff !important; border-color: #0f766e !important; }
+    </style>
+
+
+<!-- LIGHT-CLINICAL-OVERRIDE-START -->
+<style>
+  :root {
+    --bg-base: #f8fafc;
+    --bg-panel: #ffffff;
+    --border-glass: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-emerald: #0f766e;
+    --accent-cyan: #0369a1;
+    --accent-amber: #92400e;
+    --accent-rose: #be123c;
+    --accent-violet: #3730a3;
+  }
+
+  html, body {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+
+  body {
+    padding: 10px 16px !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+  }
+
+  .topbar {
+    margin-bottom: 8px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .card, .session-strip, .sqi-box, .guidance-pill, .roi-badge, .validation-bar,
+  .metric-card, .vital-card, .kpi-card, .chart-card, .plot-box, .panel {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .card { padding: 10px 12px !important; }
+  .metric-card { padding: 10px 10px !important; }
+  .metric-value { font-size: 1.55rem !important; }
+  .metric-label, .metric-unit, .chart-sub, small, label { color: #475569 !important; }
+
+  .roi-badge, .guidance-pill, .sqi-box, .progress-track {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+
+  .progress-track { border: 1px solid #cbd5e1 !important; }
+
+  p[style*="fbbf24"], p[style*="color:#fbbf24"], p[style*="color: #fbbf24"] {
+    color: #92400e !important;
+    font-weight: 600 !important;
+  }
+
+  .video-wrapper {
+    max-height: 220px !important;
+    min-height: 150px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #e2e8f0 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+  }
+
+  .video-wrapper img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 220px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  canvas {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 6px !important;
+    height: 125px !important;
+    max-height: 125px !important;
+  }
+
+  button, select, input {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+    border-radius: 6px !important;
+    padding: 5px 9px !important;
+    font-size: 12.5px !important;
+  }
+
+  .btn-primary {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #0f766e !important;
+    font-weight: 600 !important;
+  }
+
+  #bookmarkBar {
+    margin: 8px 0 4px 0 !important;
+    padding: 8px 12px !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    gap: 8px !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+  }
+</style>
+<!-- LIGHT-CLINICAL-OVERRIDE-END -->
 </head>
 <body>
   <div class="topbar">
@@ -333,6 +465,7 @@
         <option value="POS" selected>Algorithm: POS</option>
         <option value="CHROM">Algorithm: CHROM (Chrominance)</option>
         <option value="GREEN">Algorithm: GREEN (Baseline)</option>
+        <option value="DUAL">Algorithm: DUAL (POS + ME-rPPG)</option>
       </select>
       <button onclick="resetBaseline()">Reset Acquisition</button>
       <button class="btn-primary" onclick="location.href='/api/export/csv'">Session Telemetry CSV</button>
@@ -396,7 +529,8 @@
         <div class="metric-card">
           <div class="metric-label">Heart Rate</div>
           <div class="metric-value" id="bpmVal" style="color: var(--accent-emerald);">--</div>
-          <div class="metric-unit">Beats / Min (BPM)</div>
+          <div class="metric-unit" id="bpmUnit">Beats / Min (BPM)</div>
+          <div id="fusionMeta" style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;min-height:1em;"></div>
         </div>
         <div class="metric-card">
           <div class="metric-label">Respiration</div>
@@ -478,7 +612,7 @@
       const ctx = canvas.getContext('2d');
       const w = canvas.width;
       const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
 
       // Subtle grid
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
@@ -527,7 +661,7 @@
       const ctx = canvas.getContext('2d');
       const w = canvas.width;
       const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
 
       const padL = 36, padR = 16, padT = 16, padB = 26;
       const plotW = w - padL - padR;
@@ -620,6 +754,28 @@
           badge.title = data.roi_diagnostics?.[name]?.guidance ?? 'Waiting for a complete signal';
         }
         document.getElementById('bpmVal').textContent = data.ready ? fmt(data.bpm,0) : '--';
+        const fusionEl = document.getElementById('fusionMeta');
+        const bpmUnitEl = document.getElementById('bpmUnit');
+        if (bpmUnitEl) {
+          bpmUnitEl.textContent = (data.ready && data.bpm_uncertainty != null)
+            ? `BPM (±${fmt(data.bpm_uncertainty, 1)} 95% CI)`
+            : 'Beats / Min (BPM)';
+        }
+        if (fusionEl) {
+          if (data.mode === 'DUAL') {
+            if (data.abstained) {
+              fusionEl.style.color = '#f59e0b';
+              fusionEl.textContent = data.fusion_reason || 'Abstained: engines disagreed';
+            } else {
+              fusionEl.style.color = 'var(--text-secondary)';
+              const posTxt = data.classical_bpm != null ? `POS ${fmt(data.classical_bpm, 0)}` : 'POS --';
+              const nnTxt = data.neural_bpm != null ? `ME-rPPG ${fmt(data.neural_bpm, 0)}` : 'ME-rPPG --';
+              fusionEl.textContent = `${data.fusion_decision || 'DUAL'} | ${posTxt} · ${nnTxt}`;
+            }
+          } else {
+            fusionEl.textContent = '';
+          }
+        }
         document.getElementById('respVal').textContent = data.ready ? fmt(data.respiration_brpm) : '--';
         document.getElementById('hrvVal').textContent = data.ready ? fmt(data.rmssd_ms) : '--';
         document.getElementById('sdnnSub').textContent = `SDNN: ${fmt(data.sdnn_ms)} ms | exploratory PRV`;
@@ -644,7 +800,51 @@
 
     pollTelemetry();
     setInterval(pollTelemetry, 500);
-  </script>
+  
+    async function downloadClinicalAuditPdf() {
+      const btn = document.getElementById('downloadAuditPdfBtn');
+      const prev = btn ? btn.textContent : 'Download Clinical Audit Report';
+      if (btn) { btn.disabled = true; btn.textContent = 'Downloading PDF...'; }
+      try {
+        const res = await fetch('/api/export/pdf', { cache: 'no-store' });
+        if (!res.ok) throw new Error('PDF export failed (' + res.status + ')');
+        const blob = await res.blob();
+        const cd = res.headers.get('Content-Disposition') || '';
+        const m = cd.match(/filename="([^"]+)"/);
+        const fname = m ? m[1] : 'pulsevision-clinical-audit-report.pdf';
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = prev; }
+      }
+    }
+
+    async function addSessionBookmark() {
+      const inp = document.getElementById('bookmarkInput');
+      const label = (inp && inp.value ? inp.value.trim() : '') || 'Session Checkpoint';
+      const res = await fetch('/api/control', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'add_bookmark', label })
+      });
+      if (res.ok && inp) {
+        inp.value = '';
+      } else {
+        const err = await res.json().catch(() => ({ error: 'Bookmark failed' }));
+        alert(err.error || 'Bookmark failed');
+      }
+    }
+</script>
 <footer style="margin-top:18px;color:#94a3b8"><strong class="footer-badge">Investigational Research Software &bull; Non-Diagnostic Use Only</strong><br>Optical pulse variability is not ECG HRV. No stress diagnosis or autonomic balance inference. Motion, ambient flicker, low perfusion, melanin-dependent signal strength and auto-exposure can invalidate estimates. Manually paired watch readings are exploratory, not a synchronized reference validation.</footer>
+
+  <div id="bookmarkBar"><input id="bookmarkInput" type="text" maxlength="60" placeholder="Bookmark label (e.g. Baseline, Post-Motion)" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--card-bg);color:var(--text-primary);min-width:240px;" /><button type="button" onclick="addSessionBookmark()">Mark Event</button><button id="downloadAuditPdfBtn" class="btn-primary" type="button" onclick="downloadClinicalAuditPdf()">Download Clinical Audit Report</button></div>
 </body>
 </html>
