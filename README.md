@@ -1,12 +1,12 @@
-# PulseVision AI — Contactless Physiological Research
+﻿# PulseVision AI â€” Contactless Physiological Research
 
-**Investigational Research Software — Not an FDA-Cleared Medical Device**
+**Investigational Research Software â€” Not an FDA-Cleared Medical Device**
 
 A Windows-compatible CPU research platform for webcam-derived optical pulse rate, exploratory respiratory modulation and pulse-rate variability (PRV). The dashboard uses Python's standard HTTP server; the runtime stack remains OpenCV, MediaPipe, NumPy and SciPy. No neural training framework or web framework was added.
 
 This release provides reproducible engineering tests and a reference-comparison workflow. It is **not clinically validated**, FDA-cleared, IEC 62304-certified, or ready for diagnostic use. Optical PRV is not ECG HRV, and LF/HF is not presented as a validated autonomic-balance measure. The previous stress classification has been disabled.
 
-![Headless research dashboard preview, with no participant measurements](docs/assets/dashboard-desktop.png)
+![Headless research dashboard preview, with no participant measurements](docs/assets/dashboard-desktop-v2.png)
 
 The preview deliberately contains no participant data or simulated successful measurements.
 
@@ -58,9 +58,9 @@ python app.py --headless --port 8001 --run-seconds 15
 
 ## Studio camera, isolated from measurement
 
-The **Studio Filter: ON/OFF** button controls only the preview. Measurement receives the camera-delivered BGR frame before any enhancement, overlay, or mirroring. The display branch performs LAB luminance CLAHE (1.6, 8×8 tiles), smoothed adaptive gamma, reduced-resolution bilateral smoothing, a subtle unsharp mask, and a 48% processed / 52% full-resolution original blend. Thin antialiased ROI outlines and brackets are applied last. Toggling the filter does not reset the optical buffer or change the extraction algorithm.
+The **Studio Filter: ON/OFF** button controls only the preview. Measurement receives the camera-delivered BGR frame before any enhancement, overlay, or mirroring. The display branch performs LAB luminance CLAHE (1.6, 8Ã—8 tiles), smoothed adaptive gamma, reduced-resolution bilateral smoothing, a subtle unsharp mask, and a 48% processed / 52% full-resolution original blend. Thin antialiased ROI outlines and brackets are applied last. Toggling the filter does not reset the optical buffer or change the extraction algorithm.
 
-The capture path requests 640×480 at 30 FPS and a one-frame driver buffer. Set `frame_width=1280` and `frame_height=720` in a protocol to request HD; actual size and property support are exported. On Windows DirectShow, startup allows 45 automatic-exposure/white-balance frames to settle, then attempts a current-value lock only where supported. Unsupported or unknown controls retain/fall back to driver behavior. Driver readback and set results are evidence, not a guarantee of stability. Other backends are left unchanged instead of guessing their control semantics. Reopen acquisition after changing the lighting significantly.
+The capture path requests 640Ã—480 at 30 FPS and a one-frame driver buffer. Set `frame_width=1280` and `frame_height=720` in a protocol to request HD; actual size and property support are exported. On Windows DirectShow, startup allows 45 automatic-exposure/white-balance frames to settle, then attempts a current-value lock only where supported. Unsupported or unknown controls retain/fall back to driver behavior. Driver readback and set results are evidence, not a guarantee of stability. Other backends are left unchanged instead of guessing their control semantics. Reopen acquisition after changing the lighting significantly.
 
 Performance is measured by `python benchmarks/benchmark_display.py`, with results in `benchmarks/display_performance.json`. The target is under 8 ms/frame for enhancement alone at the default resolution; CPU load, resolution and scheduling can exceed it. The live HUD reports measured enhancement time. Capture, face tracking, overlays and JPEG encoding have separate costs. A software filter cannot recover a physiological signal from severe underexposure, motion blur or clipping.
 
@@ -84,7 +84,7 @@ python -c "import app; print('app import OK')"
 python app.py --smoke-test
 ```
 
-The benchmark writes `benchmarks/validation_report.md` and `benchmarks/validation_results.json`. A fixed seed covers six pulse rates (52–145 BPM), three simplified reflectance scales and four conditions (steady, forehead occlusion, motion, low light), totaling 72 windows per algorithm. Reflectance scaling is **not** a validated melanin model or evidence of demographic fairness. Error metrics use accepted finite pairs; all attempted windows remain in the coverage denominator. A successful benchmark exit means the runner completed, not that an accuracy criterion was met.
+The benchmark writes `benchmarks/validation_report.md` and `benchmarks/validation_results.json`. A fixed seed covers six pulse rates (52â€“145 BPM), three simplified reflectance scales and four conditions (steady, forehead occlusion, motion, low light), totaling 72 windows per algorithm. Reflectance scaling is **not** a validated melanin model or evidence of demographic fairness. Error metrics use accepted finite pairs; all attempted windows remain in the coverage denominator. A successful benchmark exit means the runner completed, not that an accuracy criterion was met.
 
 | Algorithm | Paired / total | Coverage % | MAE | RMSE | Bias | 95% LoA | r |
 |---|---:|---:|---:|---:|---:|---|---:|
@@ -118,8 +118,9 @@ RGB inputs require `timestamp,r,g,b` and optional `motion`. Reference logs requi
 
 The implementation uses the projection principles of [Wang et al., POS, IEEE TBME 2017](https://pubmed.ncbi.nlm.nih.gov/28113245/) and [de Haan & Jeanne, CHROM, IEEE TBME 2013](https://pubmed.ncbi.nlm.nih.gov/23744659/). HRV band conventions are drawn from the [ESC/NASPE Task Force, 1996](https://academic.oup.com/eurheartj/article-abstract/17/3/354/485572); agreement reporting follows [Bland & Altman, 1986](https://pubmed.ncbi.nlm.nih.gov/2868172/?dopt=Abstract). Implementation differences and assumptions are explicit in the methods document.
 
-Motion, ambient flicker, low perfusion, skin melanin variance, facial occlusion, compression and auto-exposure can invalidate results. Harmonic suppression is heuristic; an absent fundamental cannot be recovered by guarantee. Rate gates can reject real rapid changes and may need an operator reset. The platform does not estimate SpO₂ or blood pressure, diagnose arrhythmia, classify stress, or establish clinical autonomic function. Human reference validation, subgroup analysis and institutional review remain outstanding.
+Motion, ambient flicker, low perfusion, skin melanin variance, facial occlusion, compression and auto-exposure can invalidate results. Harmonic suppression is heuristic; an absent fundamental cannot be recovered by guarantee. Rate gates can reject real rapid changes and may need an operator reset. The platform does not estimate SpOâ‚‚ or blood pressure, diagnose arrhythmia, classify stress, or establish clinical autonomic function. Human reference validation, subgroup analysis and institutional review remain outstanding.
 
 ## Publication and licensing
 
 The source, synthetic reports, documentation and headless UI screenshot are prepared for review. Private recordings, browser profiles, secrets and downloaded model binaries are excluded by `.gitignore`. No repository has been pushed and no social-media post has been sent. No original-code license was present; rights remain with their respective owners until an authorized license is added. Do not describe the project as licensed open source or redistribute vendor model binaries without reviewing the applicable terms.
+
