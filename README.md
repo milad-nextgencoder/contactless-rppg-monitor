@@ -6,7 +6,7 @@ A Windows-compatible CPU research platform for webcam-derived optical pulse rate
 
 This release provides reproducible engineering tests and a reference-comparison workflow. It is **not clinically validated**, FDA-cleared, IEC 62304-certified, or ready for diagnostic use. Optical PRV is not ECG HRV, and LF/HF is not presented as a validated autonomic-balance measure. The previous stress classification has been disabled.
 
-![Headless research dashboard preview, with no participant measurements](docs/assets/dashboard-desktop-v2.png)
+![Headless research dashboard preview, with no participant measurements](docs/assets/dashboard-light-v2.png)
 
 The preview deliberately contains no participant data or simulated successful measurements.
 
