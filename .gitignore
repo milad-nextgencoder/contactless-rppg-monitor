@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+weights/
+.mypy_cache/
+.ruff_cache/
+
+.local/
+recordings/

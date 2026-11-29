@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseVision AI — Contactless rPPG Biometric Monitor</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: rgba(15, 23, 42, 0.72);
+      --border-glass: rgba(148, 163, 184, 0.14);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-emerald: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-violet: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #0f1c36 0%, var(--bg-base) 55%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px 26px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 14px var(--accent-emerald);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    select, button, input {
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-primary);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    button:hover, select:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(30, 41, 59, 1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      border: none;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1080px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-wrapper {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid var(--border-glass);
+      aspect-ratio: 4 / 3;
+    }
+
+    .video-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-glass);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sqi-box {
+      margin-top: 14px;
+    }
+
+    .sqi-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-emerald);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .guidance-pill {
+      margin-top: 10px;
+      font-size: 0.80rem;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-glass);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .vitals-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .metric-card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 15px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 2.05rem;
+      font-weight: 700;
+      margin: 6px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-unit {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .charts-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chart-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    canvas {
+      width: 100%;
+      height: 155px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border-glass);
+      border-radius: 10px;
+      display: block;
+    }
+
+    .validation-bar {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-glass);
+      font-size: 0.82rem;
+    }
+
+    .spike-banner {
+      display: none;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    body { max-width: 1800px; margin: auto; }
+    .topbar { gap: 20px; flex-wrap: wrap; }
+    .brand { flex-wrap: wrap; }
+    .brand span { font-size: .68rem; letter-spacing: .06em; }
+    .grid-main { grid-template-columns: minmax(330px, .95fr) minmax(0, 1.55fr); }
+    .card { border-color: rgba(148,163,184,.18); }
+    .video-wrapper { aspect-ratio: auto; min-height: 240px; }
+    .video-wrapper img { height: auto; object-fit: contain; }
+    .video-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .video-tools small { color:var(--text-secondary); }
+    #studioToggle[aria-pressed="true"] { background:#0b5149; border-color:#2dd4bf; }
+    .roi-matrix { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+    .roi-badge { padding:12px 8px; border:1px solid var(--border-glass); background:#0b1424; border-radius:10px; text-align:center; }
+    .roi-badge span { display:block; color:var(--text-secondary); font-size:.72rem; }
+    .roi-badge strong { display:block; margin-top:5px; font-variant-numeric:tabular-nums; }
+    .roi-badge[data-accepted="true"] { border-color:#258c7c; }
+    .session-strip { display:grid; gap:8px; margin-bottom:16px; }
+    .validation-bar { flex-wrap:wrap; gap:12px; line-height:1.6; }
+    .metric-card { padding:16px 12px; }
+    #pnnVal { font-size:1.65rem; }
+    .metric-unit { line-height:1.6; }
+    .chart-header { flex-wrap:wrap; gap:8px; }
+    .research-note { padding:12px 14px; margin-bottom:18px; border:1px solid var(--border-glass); border-radius:10px; color:var(--text-secondary); font-size:.8rem; line-height:1.6; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
+    .footer-badge { display:inline-block; color:#99f6e4; margin-bottom:8px; }
+    footer { line-height:1.7; font-size:.8rem; }
+    @media(max-width:1100px) { .grid-main { grid-template-columns:1fr; } }
+    @media(max-width:600px) { body { padding:14px; } .brand span { display:none; } .controls { gap:6px; } .video-tools { flex-wrap:wrap; } }
+    @media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="pulse-dot"></div>
+      <h1>PulseVision AI</h1>
+      <span>OPTICAL SENSING / RESEARCH WORKSTATION</span>
+    </div>
+    <div class="controls">
+      <select id="algoSelect" aria-label="Pulse extraction algorithm" onchange="setAlgorithm(this.value)">
+        <option value="POS" selected>Algorithm: POS</option>
+        <option value="CHROM">Algorithm: CHROM (Chrominance)</option>
+        <option value="GREEN">Algorithm: GREEN (Baseline)</option>
+      </select>
+      <button onclick="resetBaseline()">Reset Acquisition</button>
+      <button class="btn-primary" onclick="location.href='/api/export/csv'">Session Telemetry CSV</button>
+      <button onclick="location.href='/api/export/audit'">Clinical Audit Report JSON</button>
+    </div>
+  </div>
+
+  <p style="margin:12px 0;color:#fbbf24">Investigational Research Software — Not an FDA-Cleared Medical Device</p>
+  <div class="card session-strip" aria-live="polite">
+    <strong>Session telemetry</strong>
+    <p id="recordingStatus">Connecting to measurement logger...</p>
+    <p id="bufferStatus">Waiting for camera samples...</p>
+    <p style="color:var(--text-secondary);font-size:.85rem">Measurement logs collect automatically in memory, including rejected windows. Export CSV/JSON to save. Camera video is not recorded. Gray waveform = rejected optical signal, not an accepted pulse measurement.</p>
+  </div>
+  <div class="grid-main">
+    <!-- Left Column: Optical Camera & Signal Quality -->
+    <div class="card">
+      <div class="video-tools">
+        <div><strong>Optical capture</strong><br><small id="filterTiming">Display enhancement only. Measurement uses raw pixels.</small></div>
+        <button id="studioToggle" type="button" aria-pressed="true" onclick="toggleStudio()">Studio Filter: ON</button>
+      </div>
+      <div class="video-wrapper">
+        <img src="/video_feed" alt="Live Optical ROI Stream" />
+        <div class="video-badge" id="faceBadge">Initializing Camera...</div>
+      </div>
+
+      <div class="sqi-box">
+        <div class="sqi-header">
+          <span>Signal Quality Index (SQI)</span>
+          <strong id="sqiText">--%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sqiBar"></div>
+        </div>
+        <div class="guidance-pill" id="guidanceText">
+          Center your face in steady lighting (~5s calibration)...
+        </div>
+      </div>
+
+      <div class="roi-matrix" id="roiQuality" aria-label="Per-region signal quality">
+        <div class="roi-badge" id="foreheadBadge"><span>Forehead</span><strong id="foreheadQuality">--</strong></div>
+        <div class="roi-badge" id="left_cheekBadge"><span>Left cheek</span><strong id="left_cheekQuality">--</strong></div>
+        <div class="roi-badge" id="right_cheekBadge"><span>Right cheek</span><strong id="right_cheekQuality">--</strong></div>
+      </div>
+      <div class="validation-bar">
+        <div>
+          <label for="refBpmInput" style="color: var(--text-secondary);">Watch / Reference BPM:</label>
+          <input id="refBpmInput" type="number" min="40" max="200" placeholder="e.g. 72" style="width: 82px; margin-left: 6px; cursor: text;" />
+        </div>
+        <button onclick="addReference()">Pair current reference</button>
+        <div id="maeDisplay" style="color: var(--accent-cyan); font-weight: 600;">
+          Paired agreement: no reference pairs
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Vitals, Live BVP Wave & Live FFT Spectrum -->
+    <div class="card">
+
+      <div class="vitals-grid">
+        <div class="metric-card">
+          <div class="metric-label">Heart Rate</div>
+          <div class="metric-value" id="bpmVal" style="color: var(--accent-emerald);">--</div>
+          <div class="metric-unit">Beats / Min (BPM)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Respiration</div>
+          <div class="metric-value" id="respVal" style="color: var(--accent-cyan);">--</div>
+          <div class="metric-unit">Breaths / Min (BrPM)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">HRV (RMSSD)</div>
+          <div class="metric-value" id="hrvVal" style="color: var(--accent-violet);">--</div>
+          <div class="metric-unit" id="sdnnSub">Milliseconds (ms)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">pNN50 (exploratory PRV)</div>
+          <div class="metric-value" id="pnnVal" style="color: var(--accent-amber);">--</div>
+          <div class="metric-unit" id="lfhfVal">LF/HF unavailable: requires 5 min clean intervals</div>
+        </div>
+      </div>
+
+      <div class="research-note"><strong>Stress Index: unavailable / not validated.</strong> Optical pulse variability does not establish stress or autonomic balance. LF/HF requires a longer configured acquisition window.</div>
+      <div class="charts-stack">
+        <div>
+          <div class="chart-header">
+            <span class="chart-title">Windowed Optical Pulse Waveform (Research)</span>
+            <span class="chart-sub">Zero-phase Butterworth (0.7–3.0 Hz) • Red dots = Detected optical peaks</span>
+          </div>
+          <canvas id="bvpCanvas" width="760" height="165" role="img" aria-label="Optical pulse waveform; red dots indicate detected peaks"></canvas>
+        </div>
+
+        <div>
+          <div class="chart-header">
+            <span class="chart-title">Live Spectral Power Density (FFT Frequency Lock)</span>
+            <span class="chart-sub" id="peakHzLabel">Dominant Cardiac Frequency: -- Hz</span>
+          </div>
+          <canvas id="fftCanvas" width="760" height="165" role="img" aria-label="Normalized optical pulse frequency spectrum"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    async function sendControl(body) {
+      const response = await fetch('/api/control', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Control request failed');
+      return result;
+    }
+    async function setAlgorithm(mode) {
+      try { await sendControl({action:'set_mode', mode}); }
+      catch (err) { document.getElementById('guidanceText').textContent = err.message; }
+    }
+    async function resetBaseline() {
+      try { await sendControl({action:'reset_baseline'}); }
+      catch (err) { document.getElementById('guidanceText').textContent = err.message; }
+    }
+    async function toggleStudio() {
+      const button = document.getElementById('studioToggle');
+      button.disabled = true;
+      try { await sendControl({action:'set_filter', enabled:button.getAttribute('aria-pressed') !== 'true'}); }
+      catch (err) { document.getElementById('guidanceText').textContent = err.message; }
+      finally { button.disabled = false; }
+      await pollTelemetry();
+    }
+
+    let latestData = null;
+    const fmt = (x, digits=1) => Number.isFinite(x) ? x.toFixed(digits) : '--';
+    async function addReference() {
+      const bpm = Number(document.getElementById('refBpmInput').value);
+      if (!latestData || !latestData.ready || !Number.isFinite(bpm) || bpm < 40 || bpm > 200) return;
+      const response = await fetch('/api/control', {method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action:'add_reference', bpm, sequence:latestData.sequence})});
+      const result = await response.json();
+      if (!response.ok) document.getElementById('maeDisplay').textContent = result.error;
+    }
+
+    function drawBVPWaveform(wave, peaks, reliable) {
+      const canvas = document.getElementById('bvpCanvas');
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth));
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+
+      if (!wave || wave.length < 10) return;
+
+      const stepX = w / (wave.length - 1);
+      const midY = h / 2;
+      const scaleY = (h * 0.40) / 3.0;
+
+      ctx.strokeStyle = reliable ? '#10b981' : '#64748b';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i < wave.length; i++) {
+        const clamped = Math.max(-3, Math.min(3, wave[i]));
+        const x = i * stepX;
+        const y = midY - clamped * scaleY;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      if (reliable && peaks) {
+        ctx.fillStyle = '#f43f5e';
+        for (const p of peaks) {
+          if (p >= 0 && p < wave.length) {
+            const clamped = Math.max(-3, Math.min(3, wave[p]));
+            const x = p * stepX;
+            const y = midY - clamped * scaleY;
+            ctx.beginPath();
+            ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function drawFFTSpectrum(bpmAxis, powerNorm, currentBpm) {
+      const canvas = document.getElementById('fftCanvas');
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth));
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 36, padR = 16, padT = 16, padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Axis labels (50, 80, 110, 140, 170 BPM)
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px Inter, sans-serif';
+      for (const tick of [50, 75, 100, 125, 150, 175]) {
+        const x = padL + ((tick - 42) / (180 - 42)) * plotW;
+        ctx.fillText(`${tick}`, x - 10, h - 7);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
+        ctx.beginPath();
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, padT + plotH);
+        ctx.stroke();
+      }
+
+      if (!bpmAxis || bpmAxis.length < 5) return;
+
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+      grad.addColorStop(0, 'rgba(6, 182, 212, 0.55)');
+      grad.addColorStop(1, 'rgba(6, 182, 212, 0.02)');
+
+      ctx.beginPath();
+      for (let i = 0; i < bpmAxis.length; i++) {
+        const x = padL + ((bpmAxis[i] - 42) / (180 - 42)) * plotW;
+        const y = padT + plotH - powerNorm[i] * plotH;
+        if (i === 0) {
+          ctx.moveTo(x, padT + plotH);
+          ctx.lineTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = '#06b6d4';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < bpmAxis.length; i++) {
+        const x = padL + ((bpmAxis[i] - 42) / (180 - 42)) * plotW;
+        const y = padT + plotH - powerNorm[i] * plotH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      if (currentBpm >= 42 && currentBpm <= 180) {
+        const lockX = padL + ((currentBpm - 42) / (180 - 42)) * plotW;
+        ctx.strokeStyle = '#10b981';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(lockX, padT);
+        ctx.lineTo(lockX, padT + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    let polling = false;
+    async function pollTelemetry() {
+      if (polling) return;
+      polling = true;
+      try {
+        const res = await fetch('/api/telemetry', {signal:AbortSignal.timeout(4000)});
+        if (!res.ok) throw new Error('Telemetry unavailable');
+        const data = await res.json();
+        latestData = data;
+        const studioButton = document.getElementById('studioToggle');
+        studioButton.setAttribute('aria-pressed', String(data.studio_filter));
+        studioButton.textContent = `Studio Filter: ${data.studio_filter ? 'ON' : 'OFF'}`;
+        document.getElementById('filterTiming').textContent = `Display only | ${fmt(data.display_enhancement_ms)} ms enhancement | raw measurement pixels`;
+        if (document.activeElement !== document.getElementById('algoSelect')) document.getElementById('algoSelect').value = data.mode;
+        document.getElementById('recordingStatus').textContent = `Logger active | ${data.session_windows ?? 0} windows recorded | ${data.accepted_windows ?? 0} accepted | ${Math.floor(data.session_elapsed_seconds ?? 0)} seconds elapsed`;
+        document.getElementById('bufferStatus').textContent = `Continuous signal: ${fmt(data.buffer_seconds)} s / ${fmt(data.window_seconds,0)} s full window | Buffer resets: ${data.buffer_resets ?? 0} | ${data.last_reset_reason ?? 'Waiting for a face'}`;
+        document.getElementById('faceBadge').textContent = data.face_detected ? `ROIs tracked | ${fmt(data.fps)} FPS` : 'No usable face';
+        document.getElementById('sqiText').textContent = `${fmt(data.sqi_score,0)} / 100 | SNR ${fmt(data.snr_db)} dB`;
+        const bar = document.getElementById('sqiBar');
+        bar.style.width = `${data.sqi_score}%`;
+        bar.style.background = data.is_reliable ? '#10b981' : '#f43f5e';
+        document.getElementById('guidanceText').textContent = data.guidance;
+        for (const name of ['forehead','left_cheek','right_cheek']) {
+          document.getElementById(name+'Quality').textContent = fmt(data[name+'_sqi'],0) + ' / 100';
+          const badge = document.getElementById(name+'Badge');
+          badge.dataset.accepted = String((data.roi_weights?.[name] ?? 0) > 0);
+          badge.title = data.roi_diagnostics?.[name]?.guidance ?? 'Waiting for a complete signal';
+        }
+        document.getElementById('bpmVal').textContent = data.ready ? fmt(data.bpm,0) : '--';
+        document.getElementById('respVal').textContent = data.ready ? fmt(data.respiration_brpm) : '--';
+        document.getElementById('hrvVal').textContent = data.ready ? fmt(data.rmssd_ms) : '--';
+        document.getElementById('sdnnSub').textContent = `SDNN: ${fmt(data.sdnn_ms)} ms | exploratory PRV`;
+        document.getElementById('pnnVal').textContent = `${fmt(data.pnn50_pct)}%`;
+        document.getElementById('lfhfVal').textContent = data.lf_hf_ratio == null ? 'LF/HF unavailable: requires 5 min clean intervals' : `LF/HF ${fmt(data.lf_hf_ratio,2)} | LF ${fmt(data.lf_power_ms2)} / HF ${fmt(data.hf_power_ms2)} ms^2`;
+        document.getElementById('peakHzLabel').textContent = `Estimated pulse: ${fmt(data.bpm)} BPM`;
+        const m = data.reference_metrics;
+        if (m) document.getElementById('maeDisplay').textContent = `n=${m.paired_windows} | Bias ${fmt(m.mean_bias)} | MAE ${fmt(m.mae)} | 95% LoA [${fmt(m.loa_lower)}, ${fmt(m.loa_upper)}] BPM`;
+        drawBVPWaveform(data.waveform, data.peaks, data.is_reliable);
+        drawFFTSpectrum(data.fft_bpm, data.fft_power, data.bpm);
+      } catch (err) {
+        latestData = null;
+        document.getElementById('recordingStatus').textContent = 'Logger connection unavailable';
+        for (const id of ['bpmVal','respVal','hrvVal','pnnVal']) document.getElementById(id).textContent = '--';
+        for (const id of ['sdnnSub','lfhfVal','peakHzLabel','foreheadQuality','left_cheekQuality','right_cheekQuality','sqiText']) document.getElementById(id).textContent = '--';
+        document.getElementById('sqiBar').style.width = '0%';
+        drawBVPWaveform([], [], false);
+        drawFFTSpectrum([], [], null);
+        document.getElementById('guidanceText').textContent = 'Connection unavailable; estimates cleared';
+      } finally { polling = false; }
+    }
+
+    pollTelemetry();
+    setInterval(pollTelemetry, 500);
+  </script>
+<footer style="margin-top:18px;color:#94a3b8"><strong class="footer-badge">Investigational Research Software &bull; Non-Diagnostic Use Only</strong><br>Optical pulse variability is not ECG HRV. No stress diagnosis or autonomic balance inference. Motion, ambient flicker, low perfusion, melanin-dependent signal strength and auto-exposure can invalidate estimates. Manually paired watch readings are exploratory, not a synchronized reference validation.</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+  "opencv": "5.1.0",
+  "opencv_threads": 4,
+  "warmup_frames": 10,
+  "seed": 20261129,
+  "scope": "Enhancement only; excludes tracking, overlay, capture and JPEG; synthetic images",
+  "results": [
+    {
+      "width": 640,
+      "height": 480,
+      "frames": 100,
+      "median_ms": 6.123000002844492,
+      "p95_ms": 10.338649997356697,
+      "max_ms": 25.253200001316145,
+      "fraction_under_8ms": 0.87
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "frames": 100,
+      "median_ms": 6.173800000397023,
+      "p95_ms": 7.359925000491785,
+      "max_ms": 10.623699999996461,
+      "fraction_under_8ms": 0.99
+    }
+  ]
+}

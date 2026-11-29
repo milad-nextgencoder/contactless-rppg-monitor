@@ -1,0 +1,6 @@
+# Runtime only. Tests use Python unittest; no web or training framework required.
+# Pin a study environment with: python -m pip freeze > recordings/environment.txt
+opencv-python>=4.9.0
+mediapipe>=0.10.14
+numpy>=1.26.0
+scipy>=1.12.0

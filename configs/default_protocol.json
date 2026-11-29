@@ -1,0 +1,77 @@
+{
+  "protocol_version": "1.0.0",
+  "min_reliable_sqi": 55.0,
+  "max_gap_seconds": 0.25,
+  "hrv_min_seconds": 30.0,
+  "frequency_hrv_min_seconds": 300.0,
+  "respiration_min_seconds": 30.0,
+  "max_hr_change_bpm_per_second": 8.0,
+  "camera_index": 0,
+  "frame_width": 640,
+  "frame_height": 480,
+  "requested_fps": 30,
+  "mirror_frame": true,
+  "studio_filter": true,
+  "face_model_path": "models/face_landmarker.task",
+  "min_detection_confidence": 0.5,
+  "min_tracking_confidence": 0.5,
+  "forehead_indices": [
+    109,
+    10,
+    338,
+    297,
+    299,
+    337,
+    151,
+    108,
+    69,
+    67
+  ],
+  "left_cheek_indices": [
+    118,
+    119,
+    120,
+    47,
+    126,
+    209,
+    49,
+    129,
+    203,
+    205,
+    50,
+    117
+  ],
+  "right_cheek_indices": [
+    347,
+    348,
+    349,
+    277,
+    355,
+    429,
+    279,
+    358,
+    423,
+    425,
+    280,
+    346
+  ],
+  "roi_weights": {
+    "forehead": 0.45,
+    "left_cheek": 0.275,
+    "right_cheek": 0.275
+  },
+  "min_valid_pixel_intensity": 15,
+  "max_valid_pixel_intensity": 245,
+  "min_valid_pixels_per_roi": 25,
+  "target_fs": 30.0,
+  "window_seconds": 32.0,
+  "update_interval_sec": 0.5,
+  "hr_band_hz": [
+    0.7,
+    3.0
+  ],
+  "resp_band_hz": [
+    0.15,
+    0.4
+  ]
+}

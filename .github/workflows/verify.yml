@@ -1,0 +1,24 @@
+name: Research software verification
+on: [push, pull_request]
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python benchmarks/run_benchmark.py
+      - run: python app.py --smoke-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-validation-${{ matrix.os }}
+          path: |
+            benchmarks/validation_report.md
+            benchmarks/validation_results.json

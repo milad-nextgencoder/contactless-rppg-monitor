@@ -1,0 +1,3722 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "synthetic",
+  "seed": 20261129,
+  "protocol": {
+    "protocol_version": "1.0.0",
+    "min_reliable_sqi": 55.0,
+    "max_gap_seconds": 0.25,
+    "hrv_min_seconds": 30.0,
+    "frequency_hrv_min_seconds": 300.0,
+    "respiration_min_seconds": 30.0,
+    "max_hr_change_bpm_per_second": 8.0,
+    "camera_index": 0,
+    "frame_width": 640,
+    "frame_height": 480,
+    "requested_fps": 30,
+    "mirror_frame": true,
+    "studio_filter": true,
+    "face_model_path": "models/face_landmarker.task",
+    "min_detection_confidence": 0.5,
+    "min_tracking_confidence": 0.5,
+    "forehead_indices": [
+      109,
+      10,
+      338,
+      297,
+      299,
+      337,
+      151,
+      108,
+      69,
+      67
+    ],
+    "left_cheek_indices": [
+      118,
+      119,
+      120,
+      47,
+      126,
+      209,
+      49,
+      129,
+      203,
+      205,
+      50,
+      117
+    ],
+    "right_cheek_indices": [
+      347,
+      348,
+      349,
+      277,
+      355,
+      429,
+      279,
+      358,
+      423,
+      425,
+      280,
+      346
+    ],
+    "roi_weights": {
+      "forehead": 0.45,
+      "left_cheek": 0.275,
+      "right_cheek": 0.275
+    },
+    "min_valid_pixel_intensity": 15,
+    "max_valid_pixel_intensity": 245,
+    "min_valid_pixels_per_roi": 25,
+    "target_fs": 30.0,
+    "window_seconds": 32.0,
+    "update_interval_sec": 0.5,
+    "hr_band_hz": [
+      0.7,
+      3.0
+    ],
+    "resp_band_hz": [
+      0.15,
+      0.4
+    ]
+  },
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "summary": {
+    "POS": {
+      "total_windows": 72,
+      "accepted_windows": 36,
+      "paired_windows": 36,
+      "invalid_pairs": 36,
+      "sqi_coverage_pct": 50.0,
+      "mae": 0.011090538580430001,
+      "rmse": 0.014665563481341248,
+      "pearson_r": 0.9999998958343383,
+      "pearson_p": 3.5631582520495263e-115,
+      "mean_bias": 0.00015631839370399013,
+      "sd_difference": 0.01487275111860751,
+      "loa_lower": -0.028994273798766727,
+      "loa_upper": 0.029306910586174705
+    },
+    "CHROM": {
+      "total_windows": 72,
+      "accepted_windows": 36,
+      "paired_windows": 36,
+      "invalid_pairs": 36,
+      "sqi_coverage_pct": 50.0,
+      "mae": 0.012782480154896211,
+      "rmse": 0.019664915957889516,
+      "pearson_r": 0.9999998261987795,
+      "pearson_p": 2.1449395180620074e-111,
+      "mean_bias": -0.004631699161094873,
+      "sd_difference": 0.019382780406794767,
+      "loa_lower": -0.04262194875841262,
+      "loa_upper": 0.033358550436222864
+    },
+    "GREEN": {
+      "total_windows": 72,
+      "accepted_windows": 36,
+      "paired_windows": 36,
+      "invalid_pairs": 36,
+      "sqi_coverage_pct": 50.0,
+      "mae": 19.002484818801342,
+      "rmse": 34.26882023375972,
+      "pearson_r": 0.5518468955016993,
+      "pearson_p": 0.0004848139536538445,
+      "mean_bias": -18.165520721399687,
+      "sd_difference": 29.470165202323802,
+      "loa_lower": -75.92704451795433,
+      "loa_upper": 39.59600307515496
+    }
+  },
+  "by_condition": {
+    "POS/low_light": {
+      "total_windows": 18,
+      "accepted_windows": 0,
+      "paired_windows": 0,
+      "invalid_pairs": 18,
+      "sqi_coverage_pct": 0.0,
+      "mae": null,
+      "rmse": null,
+      "pearson_r": null,
+      "pearson_p": null,
+      "mean_bias": null,
+      "sd_difference": null,
+      "loa_lower": null,
+      "loa_upper": null
+    },
+    "POS/motion": {
+      "total_windows": 18,
+      "accepted_windows": 0,
+      "paired_windows": 0,
+      "invalid_pairs": 18,
+      "sqi_coverage_pct": 0.0,
+      "mae": null,
+      "rmse": null,
+      "pearson_r": null,
+      "pearson_p": null,
+      "mean_bias": null,
+      "sd_difference": null,
+      "loa_lower": null,
+      "loa_upper": null
+    },
+    "POS/occlusion": {
+      "total_windows": 18,
+      "accepted_windows": 18,
+      "paired_windows": 18,
+      "invalid_pairs": 0,
+      "sqi_coverage_pct": 100.0,
+      "mae": 0.01431603270351742,
+      "rmse": 0.01769812165291215,
+      "pearson_r": 0.9999998576596959,
+      "pearson_p": 8.471523134769171e-54,
+      "mean_bias": -0.0042808505857965745,
+      "sd_difference": 0.017670448760006955,
+      "loa_lower": -0.038914930155410206,
+      "loa_upper": 0.03035322898381706
+    },
+    "POS/steady": {
+      "total_windows": 18,
+      "accepted_windows": 18,
+      "paired_windows": 18,
+      "invalid_pairs": 0,
+      "sqi_coverage_pct": 100.0,
+      "mae": 0.007865044457342584,
+      "rmse": 0.010813602286436382,
+      "pearson_r": 0.9999999584102165,
+      "pearson_p": 4.5001999657199645e-58,
+      "mean_bias": 0.004593487373204554,
+      "sd_difference": 0.01007328916113648,
+      "loa_lower": -0.015150159382622947,
+      "loa_upper": 0.024337134129032056
+    },
+    "CHROM/low_light": {
+      "total_windows": 18,
+      "accepted_windows": 0,
+      "paired_windows": 0,
+      "invalid_pairs": 18,
+      "sqi_coverage_pct": 0.0,
+      "mae": null,
+      "rmse": null,
+      "pearson_r": null,
+      "pearson_p": null,
+      "mean_bias": null,
+      "sd_difference": null,
+      "loa_lower": null,
+      "loa_upper": null
+    },
+    "CHROM/motion": {
+      "total_windows": 18,
+      "accepted_windows": 0,
+      "paired_windows": 0,
+      "invalid_pairs": 18,
+      "sqi_coverage_pct": 0.0,
+      "mae": null,
+      "rmse": null,
+      "pearson_r": null,
+      "pearson_p": null,
+      "mean_bias": null,
+      "sd_difference": null,
+      "loa_lower": null,
+      "loa_upper": null
+    },
+    "CHROM/occlusion": {
+      "total_windows": 18,
+      "accepted_windows": 18,
+      "paired_windows": 18,
+      "invalid_pairs": 0,
+      "sqi_coverage_pct": 100.0,
+      "mae": 0.01816821239884487,
+      "rmse": 0.02618987433192802,
+      "pearson_r": 0.9999997357541048,
+      "pearson_p": 1.1950999319159982e-51,
+      "mean_bias": -0.010124928095054189,
+      "sd_difference": 0.024853827110502772,
+      "loa_lower": -0.05883842923163962,
+      "loa_upper": 0.03858857304153124
+    },
+    "CHROM/steady": {
+      "total_windows": 18,
+      "accepted_windows": 18,
+      "paired_windows": 18,
+      "invalid_pairs": 0,
+      "sqi_coverage_pct": 100.0,
+      "mae": 0.007396747910947552,
+      "rmse": 0.009354588272047739,
+      "pearson_r": 0.9999999580966827,
+      "pearson_p": 4.778876042696317e-58,
+      "mean_bias": 0.0008615297728644419,
+      "sd_difference": 0.009584882666500908,
+      "loa_lower": -0.017924840253477337,
+      "loa_upper": 0.019647899799206222
+    },
+    "GREEN/low_light": {
+      "total_windows": 18,
+      "accepted_windows": 0,
+      "paired_windows": 0,
+      "invalid_pairs": 18,
+      "sqi_coverage_pct": 0.0,
+      "mae": null,
+      "rmse": null,
+      "pearson_r": null,
+      "pearson_p": null,
+      "mean_bias": null,
+      "sd_difference": null,
+      "loa_lower": null,
+      "loa_upper": null
+    },
+    "GREEN/motion": {
+      "total_windows": 18,
+      "accepted_windows": 0,
+      "paired_windows": 0,
+      "invalid_pairs": 18,
+      "sqi_coverage_pct": 0.0,
+      "mae": null,
+      "rmse": null,
+      "pearson_r": null,
+      "pearson_p": null,
+      "mean_bias": null,
+      "sd_difference": null,
+      "loa_lower": null,
+      "loa_upper": null
+    },
+    "GREEN/occlusion": {
+      "total_windows": 18,
+      "accepted_windows": 18,
+      "paired_windows": 18,
+      "invalid_pairs": 0,
+      "sqi_coverage_pct": 100.0,
+      "mae": 37.999476496110795,
+      "rmse": 48.46342970055446,
+      "pearson_r": 0.18463535020211583,
+      "pearson_p": 0.46328602252798845,
+      "mean_bias": -36.33412584859228,
+      "sd_difference": 33.00056658057854,
+      "loa_lower": -101.01523634652622,
+      "loa_upper": 28.346984649341664
+    },
+    "GREEN/steady": {
+      "total_windows": 18,
+      "accepted_windows": 18,
+      "paired_windows": 18,
+      "invalid_pairs": 0,
+      "sqi_coverage_pct": 100.0,
+      "mae": 0.005493141491895257,
+      "rmse": 0.007879523799768721,
+      "pearson_r": 0.9999999744873893,
+      "pearson_p": 9.023556937475279e-60,
+      "mean_bias": 0.0030844057929139503,
+      "sd_difference": 0.007460957405381895,
+      "loa_lower": -0.011539070721634565,
+      "loa_upper": 0.017707882307462466
+    }
+  },
+  "by_reflectance": {
+    "POS/0.45": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 0.017217418927253664,
+      "rmse": 0.020220320410050844,
+      "pearson_r": 0.9999998174485751,
+      "pearson_p": 1.5965280961428924e-33,
+      "mean_bias": 0.002267873825513078,
+      "sd_difference": 0.020986180018721535,
+      "loa_lower": -0.03886503901118113,
+      "loa_upper": 0.043400786662207286
+    },
+    "POS/0.7": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 0.010403924178490934,
+      "rmse": 0.013860516582614434,
+      "pearson_r": 0.9999999375890808,
+      "pearson_p": 7.45681569029008e-36,
+      "mean_bias": -0.004626276902670294,
+      "sd_difference": 0.013646637226407857,
+      "loa_lower": -0.03137368586642969,
+      "loa_upper": 0.022121132061089104
+    },
+    "POS/1.0": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 0.005650272635545406,
+      "rmse": 0.006652892547884839,
+      "pearson_r": 0.9999999833865824,
+      "pearson_p": 9.966564443138418e-39,
+      "mean_bias": 0.002827358258269186,
+      "sd_difference": 0.0062899941783264275,
+      "loa_lower": -0.009501030331250613,
+      "loa_upper": 0.015155746847788984
+    },
+    "CHROM/0.45": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 0.01274966518764368,
+      "rmse": 0.015848312232023768,
+      "pearson_r": 0.9999998918052241,
+      "pearson_p": 1.1675673472188134e-34,
+      "mean_bias": 0.0015468071598050415,
+      "sd_difference": 0.016473992336597708,
+      "loa_lower": -0.030742217819926462,
+      "loa_upper": 0.033835832139536545
+    },
+    "CHROM/0.7": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 0.01493322565319192,
+      "rmse": 0.025269419334441736,
+      "pearson_r": 0.9999997493779187,
+      "pearson_p": 7.786585246045354e-33,
+      "mean_bias": -0.011087302204501862,
+      "sd_difference": 0.023716858982417915,
+      "loa_lower": -0.05757234581004097,
+      "loa_upper": 0.03539774140103725
+    },
+    "CHROM/1.0": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 0.010664549623853029,
+      "rmse": 0.016444275745346803,
+      "pearson_r": 0.9999998835775584,
+      "pearson_p": 1.684356398975221e-34,
+      "mean_bias": -0.0043546024385878,
+      "sd_difference": 0.01656233324770988,
+      "loa_lower": -0.03681677560409916,
+      "loa_upper": 0.028107570726923565
+    },
+    "GREEN/0.45": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 19.00489651834067,
+      "rmse": 34.26910920607799,
+      "pearson_r": 0.5518069633471531,
+      "pearson_p": 0.0628796191183995,
+      "mean_bias": -18.162433483580564,
+      "sd_difference": 30.352436279019503,
+      "loa_lower": -77.65320859045879,
+      "loa_upper": 41.32834162329766
+    },
+    "GREEN/0.7": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 19.00133649510185,
+      "rmse": 34.26851673401515,
+      "pearson_r": 0.5518599985896928,
+      "pearson_p": 0.06284908374396539,
+      "mean_bias": -18.1671671101617,
+      "sd_difference": 30.348615873921474,
+      "loa_lower": -77.65045422304779,
+      "loa_upper": 41.31612000272439
+    },
+    "GREEN/1.0": {
+      "total_windows": 24,
+      "accepted_windows": 12,
+      "paired_windows": 12,
+      "invalid_pairs": 12,
+      "sqi_coverage_pct": 50.0,
+      "mae": 19.00122144296152,
+      "rmse": 34.26883475862059,
+      "pearson_r": 0.5518737379910696,
+      "pearson_p": 0.06284117487364077,
+      "mean_bias": -18.166961570456788,
+      "sd_difference": 30.34914184219483,
+      "loa_lower": -77.65127958115865,
+      "loa_upper": 41.31735644024508
+    }
+  },
+  "windows": [
+    {
+      "case": 0,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.03040183239415,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.40867433040263734,
+        "left_cheek": 0.31652294064096315,
+        "right_cheek": 0.27480272895639957
+      }
+    },
+    {
+      "case": 0,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.020743856072095,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4351530126032676,
+        "left_cheek": 0.28156269312782384,
+        "right_cheek": 0.28328429426890844
+      }
+    },
+    {
+      "case": 0,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.022312904206075,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.40578732502542564,
+        "left_cheek": 0.2973323402251485,
+        "right_cheek": 0.2968803347494259
+      }
+    },
+    {
+      "case": 1,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": 51.96234153744787,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.6380208226664114,
+        "right_cheek": 0.36197917733358853
+      }
+    },
+    {
+      "case": 1,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.00846995934872,
+      "accepted": true,
+      "sqi": 74.65946045647895,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5154597116943175,
+        "right_cheek": 0.4845402883056826
+      }
+    },
+    {
+      "case": 1,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": 56.995305595437074,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 2,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 39.92474717890741,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 2,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 36.49607556812977,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 2,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 3,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 3,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 3,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 4,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.01371058414547,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5406753977537864,
+        "left_cheek": 0.19698908475119822,
+        "right_cheek": 0.26233551749501544
+      }
+    },
+    {
+      "case": 4,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.000332078617376,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5224501331657923,
+        "left_cheek": 0.20646578253793724,
+        "right_cheek": 0.27108408429627057
+      }
+    },
+    {
+      "case": 4,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.003973624383285,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5116070674234462,
+        "left_cheek": 0.22501092625397573,
+        "right_cheek": 0.26338200632257797
+      }
+    },
+    {
+      "case": 5,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": 51.99908453159197,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4344267346303603,
+        "right_cheek": 0.5655732653696396
+      }
+    },
+    {
+      "case": 5,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.00129801701306,
+      "accepted": true,
+      "sqi": 75.29988293450414,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5055833923480935,
+        "right_cheek": 0.49441660765190654
+      }
+    },
+    {
+      "case": 5,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": 56.99645409589357,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 6,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 49.370513256140306,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 6,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 36.79664017673098,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 6,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 7,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 7,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 7,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 8,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.00394143212977,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4473338775327635,
+        "left_cheek": 0.26601350491101833,
+        "right_cheek": 0.2866526175562181
+      }
+    },
+    {
+      "case": 8,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": 51.99520597920555,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4023253596081552,
+        "left_cheek": 0.2809534274492421,
+        "right_cheek": 0.31672121294260275
+      }
+    },
+    {
+      "case": 8,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.00018199665535,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.41763301620682364,
+        "left_cheek": 0.2911834918965882,
+        "right_cheek": 0.2911834918965882
+      }
+    },
+    {
+      "case": 9,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.01256147475389,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.3696340449176261,
+        "right_cheek": 0.6303659550823739
+      }
+    },
+    {
+      "case": 9,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": 52.013594777358804,
+      "accepted": true,
+      "sqi": 74.34213933253956,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4891566930681015,
+        "right_cheek": 0.5108433069318985
+      }
+    },
+    {
+      "case": 9,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": 56.99639613633597,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 10,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 60.90237894120073,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 10,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 45.46655999052237,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 10,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 11,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 11,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 11,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 52,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 12,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.98394401848738,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5497959111478945,
+        "left_cheek": 0.20429989825399023,
+        "right_cheek": 0.24590419059811527
+      }
+    },
+    {
+      "case": 12,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.97714098493684,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5599718430027164,
+        "left_cheek": 0.20740766689775647,
+        "right_cheek": 0.23262049009952707
+      }
+    },
+    {
+      "case": 12,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.9985148486026,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4817703083188857,
+        "left_cheek": 0.23593474977750645,
+        "right_cheek": 0.2822949419036078
+      }
+    },
+    {
+      "case": 13,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": 65.02681081829597,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.44825929252138613,
+        "right_cheek": 0.5517407074786138
+      }
+    },
+    {
+      "case": 13,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.99376248446711,
+      "accepted": true,
+      "sqi": 81.50399928115507,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.45183404829758,
+        "right_cheek": 0.54816595170242
+      }
+    },
+    {
+      "case": 13,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": 57.001212224635125,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 14,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 47.89063653100919,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 14,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 41.49159480873995,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 14,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 15,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 15,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 15,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 16,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": 65.00683177033609,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4011581058045859,
+        "left_cheek": 0.3758633969241908,
+        "right_cheek": 0.22297849727122335
+      }
+    },
+    {
+      "case": 16,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": 65.01026556719539,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4587911777302259,
+        "left_cheek": 0.3238253300012213,
+        "right_cheek": 0.2173834922685528
+      }
+    },
+    {
+      "case": 16,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": 65.00380538337579,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4155631277403322,
+        "left_cheek": 0.3702288721654438,
+        "right_cheek": 0.21420800009422397
+      }
+    },
+    {
+      "case": 17,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.987672613943,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.6013585089532391,
+        "right_cheek": 0.3986414910467609
+      }
+    },
+    {
+      "case": 17,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.92181913928971,
+      "accepted": true,
+      "sqi": 81.7147752261236,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5123816042027427,
+        "right_cheek": 0.4876183957972573
+      }
+    },
+    {
+      "case": 17,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": 57.00154248065013,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 18,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 52.18037742125477,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 18,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 44.09777043022968,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 18,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 19,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 19,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 19,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 20,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": 65.00310597031176,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4051196525351481,
+        "left_cheek": 0.31260013284660587,
+        "right_cheek": 0.28228021461824593
+      }
+    },
+    {
+      "case": 20,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.99258950968263,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4011852419349255,
+        "left_cheek": 0.3164765842482123,
+        "right_cheek": 0.28233817381686227
+      }
+    },
+    {
+      "case": 20,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.99560732847898,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.40067999209353783,
+        "left_cheek": 0.3113232273039579,
+        "right_cheek": 0.2879967806025043
+      }
+    },
+    {
+      "case": 21,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.99705929150369,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.40441442041332676,
+        "right_cheek": 0.5955855795866732
+      }
+    },
+    {
+      "case": 21,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": 64.94958522518975,
+      "accepted": true,
+      "sqi": 82.03864090811564,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4869224399395912,
+        "right_cheek": 0.5130775600604088
+      }
+    },
+    {
+      "case": 21,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": 57.00024052471766,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 22,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 60.85244888383301,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 22,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 46.02667511871059,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 22,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 23,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 23,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 23,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 65,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 24,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": 78.01183075922977,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4747334195532548,
+        "left_cheek": 0.3114098461112566,
+        "right_cheek": 0.21385673433548863
+      }
+    },
+    {
+      "case": 24,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": 78.00587337440183,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.42890511797133335,
+        "left_cheek": 0.3272564139125895,
+        "right_cheek": 0.24383846811607707
+      }
+    },
+    {
+      "case": 24,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": 77.9998463866396,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4486948012483243,
+        "left_cheek": 0.34171647378483316,
+        "right_cheek": 0.20958872496684258
+      }
+    },
+    {
+      "case": 25,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": 77.97659371394677,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4759308874694932,
+        "right_cheek": 0.5240691125305068
+      }
+    },
+    {
+      "case": 25,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": 77.97004582179817,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.495587123770944,
+        "right_cheek": 0.5044128762290561
+      }
+    },
+    {
+      "case": 25,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": 57.000433245556806,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5041124745618881,
+        "right_cheek": 0.49588752543811193
+      }
+    },
+    {
+      "case": 26,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 46.578332746648286,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 26,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 47.762243389614746,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 26,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 27,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 27,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 27,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 28,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": 78.00070093441184,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.452120333986031,
+        "left_cheek": 0.27122115035532723,
+        "right_cheek": 0.2766585156586418
+      }
+    },
+    {
+      "case": 28,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": 78.0038517914951,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.44848433986527825,
+        "left_cheek": 0.2424861460621328,
+        "right_cheek": 0.30902951407258894
+      }
+    },
+    {
+      "case": 28,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": 77.99491585176705,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.47754030495564415,
+        "left_cheek": 0.2821868257478477,
+        "right_cheek": 0.24027286929650815
+      }
+    },
+    {
+      "case": 29,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": 77.99503270869502,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5285745256939265,
+        "right_cheek": 0.4714254743060735
+      }
+    },
+    {
+      "case": 29,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": 77.98888439604627,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4997216659518959,
+        "right_cheek": 0.5002783340481041
+      }
+    },
+    {
+      "case": 29,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": 57.00017216473019,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.48685973495610235,
+        "right_cheek": 0.5131402650438975
+      }
+    },
+    {
+      "case": 30,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 51.76706738041214,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 30,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 47.9757282976675,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 30,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 31,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 31,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 31,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 32,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": 78.0063085164991,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4318126462386191,
+        "left_cheek": 0.2907466284786052,
+        "right_cheek": 0.27744072528277564
+      }
+    },
+    {
+      "case": 32,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": 78.00594701894848,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4799644932087487,
+        "left_cheek": 0.22854021547367936,
+        "right_cheek": 0.2914952913175719
+      }
+    },
+    {
+      "case": 32,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": 78.003652674786,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4660155475098562,
+        "left_cheek": 0.2424480160118153,
+        "right_cheek": 0.2915364364783286
+      }
+    },
+    {
+      "case": 33,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": 77.99313836580404,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4880476197446519,
+        "right_cheek": 0.5119523802553481
+      }
+    },
+    {
+      "case": 33,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": 77.98802667209252,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4292425790264299,
+        "right_cheek": 0.5707574209735701
+      }
+    },
+    {
+      "case": 33,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": 57.00072019879269,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.49047961646143406,
+        "right_cheek": 0.509520383538566
+      }
+    },
+    {
+      "case": 34,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 56.749096251001056,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 34,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 53.50323463974811,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 34,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 35,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 35,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 35,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 78,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 36,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": 99.99937555255545,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4477159816522649,
+        "left_cheek": 0.318913008434275,
+        "right_cheek": 0.23337100991346008
+      }
+    },
+    {
+      "case": 36,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": 100.00973109402085,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4060871547150952,
+        "left_cheek": 0.31835719623500974,
+        "right_cheek": 0.275555649049895
+      }
+    },
+    {
+      "case": 36,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": 100.0137600043502,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.44748044044088203,
+        "left_cheek": 0.28906005862268697,
+        "right_cheek": 0.26345950093643117
+      }
+    },
+    {
+      "case": 37,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": 99.9894689667608,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4662999108557978,
+        "right_cheek": 0.5337000891442022
+      }
+    },
+    {
+      "case": 37,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": 99.9955670120722,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.47333686699464667,
+        "right_cheek": 0.5266631330053534
+      }
+    },
+    {
+      "case": 37,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": 56.99834070509927,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5023268188198987,
+        "right_cheek": 0.49767318118010123
+      }
+    },
+    {
+      "case": 38,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 34.5722628332691,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 38,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 34.65139277063494,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 38,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 39,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 39,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 39,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 40,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": 100.01288123734855,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4248011660288261,
+        "left_cheek": 0.298332387223729,
+        "right_cheek": 0.276866446747445
+      }
+    },
+    {
+      "case": 40,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": 100.00732808637122,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4115803117878048,
+        "left_cheek": 0.2794139060625082,
+        "right_cheek": 0.30900578214968694
+      }
+    },
+    {
+      "case": 40,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": 100.00078320598823,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4526284318115634,
+        "left_cheek": 0.28515037884681194,
+        "right_cheek": 0.26222118934162464
+      }
+    },
+    {
+      "case": 41,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": 99.97523700230414,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4376780796352515,
+        "right_cheek": 0.5623219203647485
+      }
+    },
+    {
+      "case": 41,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": 99.98391941717497,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4420996348568793,
+        "right_cheek": 0.5579003651431206
+      }
+    },
+    {
+      "case": 41,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": 56.99919421862748,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5040998202961431,
+        "right_cheek": 0.4959001797038569
+      }
+    },
+    {
+      "case": 42,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 45.8292651139638,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 42,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 45.468672300221606,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 42,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 43,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 43,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 43,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 44,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": 100.0082124275054,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4702098259861816,
+        "left_cheek": 0.24294453507244784,
+        "right_cheek": 0.28684563894137055
+      }
+    },
+    {
+      "case": 44,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": 99.99417836508978,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.492382348126986,
+        "left_cheek": 0.25671144162824383,
+        "right_cheek": 0.2509062102447701
+      }
+    },
+    {
+      "case": 44,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": 99.99665634356512,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5077573220644211,
+        "left_cheek": 0.2638063352677126,
+        "right_cheek": 0.22843634266786628
+      }
+    },
+    {
+      "case": 45,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": 100.00985034341952,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5079966437323031,
+        "right_cheek": 0.49200335626769703
+      }
+    },
+    {
+      "case": 45,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": 100.0127681696068,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4623111238741759,
+        "right_cheek": 0.5376888761258242
+      }
+    },
+    {
+      "case": 45,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": 56.99887312777434,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 46,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 58.576050085798485,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 46,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 57.74517144496359,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 46,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 47,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 47,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 47,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 100,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 48,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.9985789401913,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5379871385588572,
+        "left_cheek": 0.22198813057052907,
+        "right_cheek": 0.2400247308706137
+      }
+    },
+    {
+      "case": 48,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.99626654855865,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4814613899051516,
+        "left_cheek": 0.2623301579089702,
+        "right_cheek": 0.2562084521858782
+      }
+    },
+    {
+      "case": 48,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": 120.01418086782398,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.48678151655629165,
+        "left_cheek": 0.27465285924659544,
+        "right_cheek": 0.23856562419711289
+      }
+    },
+    {
+      "case": 49,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": 120.01979269667797,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5178784117045679,
+        "right_cheek": 0.4821215882954321
+      }
+    },
+    {
+      "case": 49,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": 120.0028266755365,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5492831734500218,
+        "right_cheek": 0.4507168265499782
+      }
+    },
+    {
+      "case": 49,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": 56.999867056965236,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 50,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 39.17858435244328,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 50,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 41.7665921258552,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 50,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 51,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 51,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 51,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 52,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": 120.00054135741297,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5019801786398722,
+        "left_cheek": 0.2557806549654458,
+        "right_cheek": 0.2422391663946821
+      }
+    },
+    {
+      "case": 52,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.99736631259829,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4550271255694428,
+        "left_cheek": 0.2830822876347153,
+        "right_cheek": 0.26189058679584176
+      }
+    },
+    {
+      "case": 52,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.99638121553217,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4705082401984325,
+        "left_cheek": 0.2664995572923823,
+        "right_cheek": 0.26299220250918515
+      }
+    },
+    {
+      "case": 53,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.98774869289188,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4923069160586455,
+        "right_cheek": 0.5076930839413545
+      }
+    },
+    {
+      "case": 53,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.97810611913098,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.42353774729814075,
+        "right_cheek": 0.5764622527018592
+      }
+    },
+    {
+      "case": 53,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": 57.000769937545385,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 54,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 56.954809612951856,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 54,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 57.92981847629282,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 54,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 55,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 55,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 55,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 56,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.99933335577836,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.40591387208199886,
+        "left_cheek": 0.3285176541032268,
+        "right_cheek": 0.26556847381477433
+      }
+    },
+    {
+      "case": 56,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.99706991372992,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.41247310035556634,
+        "left_cheek": 0.3395429724064337,
+        "right_cheek": 0.24798392723799997
+      }
+    },
+    {
+      "case": 56,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": 120.00344143339775,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.3768947241583732,
+        "left_cheek": 0.3448049805147819,
+        "right_cheek": 0.2783002953268449
+      }
+    },
+    {
+      "case": 57,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": 120.0001136229603,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5904522261561587,
+        "right_cheek": 0.4095477738438414
+      }
+    },
+    {
+      "case": 57,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": 119.99776680411,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5832581227238327,
+        "right_cheek": 0.41674187727616735
+      }
+    },
+    {
+      "case": 57,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": 56.999983023589905,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 58,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 57.1106928385413,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 58,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 57.291568146217855,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 58,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 59,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 59,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 59,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 120,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 60,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": 145.01365996475005,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4680032714767748,
+        "left_cheek": 0.25561770263953626,
+        "right_cheek": 0.276379025883689
+      }
+    },
+    {
+      "case": 60,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": 145.01025163203198,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.482491802360387,
+        "left_cheek": 0.24368581157415894,
+        "right_cheek": 0.27382238606545406
+      }
+    },
+    {
+      "case": 60,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": 145.0092188367433,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.5087422118835091,
+        "left_cheek": 0.26240436519437327,
+        "right_cheek": 0.22885342292211774
+      }
+    },
+    {
+      "case": 61,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": 145.0144156851687,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.541231744764138,
+        "right_cheek": 0.45876825523586195
+      }
+    },
+    {
+      "case": 61,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": 145.02788224267272,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.6242578103255478,
+        "right_cheek": 0.3757421896744521
+      }
+    },
+    {
+      "case": 61,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": 56.99780552097398,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 62,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 42.733054766174995,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 62,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 39.311555298349454,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 62,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 63,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 63,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 63,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.45,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 64,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": 144.99579261858003,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.38613247432637215,
+        "left_cheek": 0.36201964205116105,
+        "right_cheek": 0.25184788362246674
+      }
+    },
+    {
+      "case": 64,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": 144.9959028044304,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4474124459015882,
+        "left_cheek": 0.2915283559071876,
+        "right_cheek": 0.2610591981912243
+      }
+    },
+    {
+      "case": 64,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": 144.99639940412365,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.44563255603066254,
+        "left_cheek": 0.28643786571571933,
+        "right_cheek": 0.2679295782536182
+      }
+    },
+    {
+      "case": 65,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": 144.969250625507,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5406240526939049,
+        "right_cheek": 0.45937594730609516
+      }
+    },
+    {
+      "case": 65,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": 144.97787864418322,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5267718872249562,
+        "right_cheek": 0.47322811277504384
+      }
+    },
+    {
+      "case": 65,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": 56.99960309544268,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 66,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 42.021014276156365,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 66,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 43.14123014219595,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 66,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 67,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 67,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 67,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 0.7,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 68,
+      "mode": "POS",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": 144.99353150065025,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.49993526999428173,
+        "left_cheek": 0.2270033554805316,
+        "right_cheek": 0.2730613745251867
+      }
+    },
+    {
+      "case": 68,
+      "mode": "CHROM",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": 144.9954626185252,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.4678136293270941,
+        "left_cheek": 0.24128994782655505,
+        "right_cheek": 0.29089642284635087
+      }
+    },
+    {
+      "case": 68,
+      "mode": "GREEN",
+      "condition": "steady",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": 145.00188699385333,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.45773268615893886,
+        "left_cheek": 0.25911682256563034,
+        "right_cheek": 0.28315049127543074
+      }
+    },
+    {
+      "case": 69,
+      "mode": "POS",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": 145.00677199778315,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.4452642522756063,
+        "right_cheek": 0.5547357477243937
+      }
+    },
+    {
+      "case": 69,
+      "mode": "CHROM",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": 145.0055497171975,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.41642736579757345,
+        "right_cheek": 0.5835726342024267
+      }
+    },
+    {
+      "case": 69,
+      "mode": "GREEN",
+      "condition": "occlusion",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": 56.99882137257146,
+      "accepted": true,
+      "sqi": 100.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.5,
+        "right_cheek": 0.5
+      }
+    },
+    {
+      "case": 70,
+      "mode": "POS",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 51.15028418606872,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 70,
+      "mode": "CHROM",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 57.078802700764754,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 70,
+      "mode": "GREEN",
+      "condition": "motion",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 75.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 71,
+      "mode": "POS",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 71,
+      "mode": "CHROM",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    },
+    {
+      "case": 71,
+      "mode": "GREEN",
+      "condition": "low_light",
+      "reflectance": 1.0,
+      "reference_bpm": 145,
+      "estimate_bpm": null,
+      "accepted": false,
+      "sqi": 80.0,
+      "roi_weights": {
+        "forehead": 0.0,
+        "left_cheek": 0.0,
+        "right_cheek": 0.0
+      }
+    }
+  ],
+  "protocol_sha256": "6ee41512bf66619d8d2f054b4506994d80d3ca8397d991ef44514a3cd119b246",
+  "source_sha256": {
+    "src\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\capture\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\capture\\display_enhancer.py": "8ff62fd356939023f2dc44037d65e6afc8c335fe62d8fa14ab9f7f6231b00aa6",
+    "src\\capture\\roi_extractor.py": "805a603046c0328e986032215049e4d65bf6726221da389ff0e7146b3bf9b2a1",
+    "src\\capture\\webcam.py": "5d366c9db6563509685ef9d2d0bf5f5fc5bbbef498bb056b0d14195a56ace407",
+    "src\\config.py": "79e723874301c049d4324569d760be030131523d5d9e7e3cb64290c2a11f0b6b",
+    "src\\dsp\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\dsp\\filters.py": "9d438aa6eb3da7c9d21c87f8f0679ac323da3bc315443c68ab045a8be01e348d",
+    "src\\dsp\\fusion.py": "14be50f31d6f66539e4a06c2addc490c32d9cd6aaba78db41eb2cf9769512642",
+    "src\\dsp\\pipeline.py": "8b0303dc1c410ac749dfeb286349e90d895e7f0a78a1e611b0c98056a7dd4eec",
+    "src\\dsp\\resampler.py": "b1815b288c22ac5403b8790e28890b8f25baf5a328b9990b0255c893d640b95d",
+    "src\\dsp\\rppg_algorithms.py": "6f538b79ab8ab884351df5ffeb3fbfa395cfce5423751b3858a3011eb4c6443d",
+    "src\\dsp\\variability.py": "5117a3644f9fb1e072b533588741c3b0d7fade3f3c0d52977bb73fea3d623c06",
+    "src\\dsp\\vitals_extractor.py": "37ac15e3f20ec6a4f7a32f5d10b06e391f234e4cb5bab220644560cf967358cb",
+    "src\\quality\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\quality\\sqi.py": "40c62717f207e60fb72861cf4642d405aadd64e9ad40f0a56f6b26701e5211cf",
+    "src\\ui\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\utils\\__init__.py": "3a759aa0da250ab6f70d6765eea5fd33aedc4ed158aba60c7812575da94b5837",
+    "src\\utils\\audit_logger.py": "72d5113369ff76589a376b9d15a5390d9ded03255c5232622cb330941b388b3c",
+    "benchmarks\\__init__.py": "0a8a484bff7691833649ec22c279257b512e294f1e900a4ae87d62d9ff1802ae",
+    "benchmarks\\benchmark_display.py": "a1c39c03a0376f5e33decfe9f626c8e6f15552e9b0b1783786cc51fe98a504a2",
+    "benchmarks\\clinical_metrics.py": "ef1d91ef95449048257697e58859f090b010df0e201a417849010fb68935fa36",
+    "benchmarks\\run_benchmark.py": "541b58e46ecc8498c943123403d843f161446e7debde44935486edbe3899bb87"
+  },
+  "input_sha256": {},
+  "reference_tolerance_seconds": 1.0,
+  "reference_offset_seconds": 0.0
+}
